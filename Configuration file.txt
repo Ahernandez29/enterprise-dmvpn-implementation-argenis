@@ -1,0 +1,637 @@
+SW5-SEDE1
+
+enable
+conf t
+hostname SW5-SEDE1
+
+vlan 10
+name INGENIERIA
+VLAN 20
+NAME VENTAS
+VLAN 30
+NAME ADMINISTRACION
+VLAN 99
+NAME NATIVA
+exit
+
+interface range e0/0-3, e1/0-3, e2/0-3, e3/0-3
+switchport mode access
+switchport access vlan 99
+exit
+
+interface range e1/0-3
+switchport access vlan 10
+interface range e2/0-3
+switchport access vlan 20
+interface range e3/0-3
+switchport access vlan 30
+exit
+
+interface e0/0
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk native vlan 99
+switchport trunk allowed vlan 10,20,30,99
+switchport nonegotiate
+exit
+
+========
+R-SEDE1
+========
+enable
+conf t
+hostname R-SEDE1
+
+interface e0/0
+no shutdown
+exit
+
+interface e0/0.10
+encapsulation dot1q 10
+description VLAN INGENIERIA
+ip address 192.168.1.1 255.255.255.0
+ipv6 address 2001:db8:beca:1::1/64
+ipv6 address fe80::1 link-local
+exit
+
+interface e0/0.20
+encapsulation dot1q 20
+description VLAN VENTAS
+ip address 192.168.2.1 255.255.255.0
+ipv6 address 2001:db8:beca:2::1/64
+ipv6 address fe80::1 link-local
+exit
+
+interface e0/0.30
+encapsulation dot1q 30
+description VLAN ADMINISTRACION
+ip address 192.168.3.1 255.255.255.0
+ipv6 address 2001:db8:beca:3::1/64
+ipv6 address fe80::1 link-local
+exit
+
+interface e0/0.99
+encapsulation dot1q 99 native
+description VLAN NATIVA
+exit
+
+interface s1/0
+description CONECTADO AL ISP
+ip address 209.165.200.225 255.255.255.248
+no shutdown
+exit
+
+ip dhcp excluded-address 192.168.1.1
+ip dhcp pool INGENIERIA
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+ip dhcp excluded-address 192.168.2.1
+ip dhcp pool VENTAS
+network 192.168.2.0 255.255.255.0
+default-router 192.168.2.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+ip dhcp excluded-address 192.168.3.1
+ip dhcp pool ADMINISTRACION
+network 192.168.3.0 255.255.255.0
+default-router 192.168.3.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+ip route 0.0.0.0 0.0.0.0 s1/0
+
+
+---------------------------------------------
+
+SW6-SEDE2
+
+enable
+conf t
+hostname SW6-SEDE2
+
+vlan 10
+name INGENIERIA
+VLAN 20
+NAME VENTAS
+VLAN 30
+NAME ADMINISTRACION
+VLAN 99
+NAME NATIVA
+exit
+
+interface range e0/0-3, e1/0-3, e2/0-3, e3/0-3
+switchport mode access
+switchport access vlan 99
+exit
+
+interface range e1/0-3
+switchport access vlan 10
+interface range e2/0-3
+switchport access vlan 20
+interface range e3/0-3
+switchport access vlan 30
+exit
+
+interface e0/0
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk native vlan 99
+switchport trunk allowed vlan 10,20,30,99
+switchport nonegotiate
+exit
+
+========
+R-SEDE2
+========
+enable
+conf t
+hostname R-SEDE2
+
+interface e0/0
+no shutdown
+exit
+
+interface e0/0.10
+encapsulation dot1q 10
+description VLAN INGENIERIA
+ip address 192.168.4.1 255.255.255.0
+ipv6 address 2001:db8:beca:4::1/64
+ipv6 address fe80::2 link-local
+exit
+
+interface e0/0.20
+encapsulation dot1q 20
+description VLAN VENTAS
+ip address 192.168.5.1 255.255.255.0
+ipv6 address 2001:db8:beca:5::1/64
+ipv6 address fe80::2 link-local
+exit
+
+interface e0/0.30
+encapsulation dot1q 30
+description VLAN ADMINISTRACION
+ip address 192.168.6.1 255.255.255.0
+ipv6 address 2001:db8:beca:6::1/64
+ipv6 address fe80::2 link-local
+exit
+
+interface e0/0.99
+encapsulation dot1q 99 native
+description VLAN NATIVA
+exit
+
+interface s1/0
+description CONECTADO AL ISP
+ip address 209.165.200.233 255.255.255.248
+no shutdown
+exit
+
+ip dhcp excluded-address 192.168.4.1
+ip dhcp pool INGENIERIA
+network 192.168.4.0 255.255.255.0
+default-router 192.168.4.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+ip dhcp excluded-address 192.168.5.1
+ip dhcp pool VENTAS
+network 192.168.5.0 255.255.255.0
+default-router 192.168.5.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+ip dhcp excluded-address 192.168.6.1
+ip dhcp pool ADMINISTRACION
+network 192.168.6.0 255.255.255.0
+default-router 192.168.6.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+
+---------------------------------------------
+
+SW7-SEDE3
+
+enable
+conf t
+hostname SW7-SEDE3
+
+vlan 10
+name INGENIERIA
+VLAN 20
+NAME VENTAS
+VLAN 30
+NAME ADMINISTRACION
+VLAN 99
+NAME NATIVA
+exit
+
+interface range e0/0-3, e1/0-3, e2/0-3, e3/0-3
+switchport mode access
+switchport access vlan 99
+exit
+
+interface range e1/0-3
+switchport access vlan 10
+interface range e2/0-3
+switchport access vlan 20
+interface range e3/0-3
+switchport access vlan 30
+exit
+
+interface e0/0
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk native vlan 99
+switchport trunk allowed vlan 10,20,30,99
+switchport nonegotiate
+exit
+
+========
+R-SEDE3
+========
+enable
+conf t
+hostname R-SEDE3
+
+interface e0/0
+no shutdown
+exit
+
+interface e0/0.10
+encapsulation dot1q 10
+description VLAN INGENIERIA
+ip address 192.168.7.1 255.255.255.0
+ipv6 address 2001:db8:beca:7::1/64
+ipv6 address fe80::3 link-local
+exit
+
+interface e0/0.20
+encapsulation dot1q 20
+description VLAN VENTAS
+ip address 192.168.8.1 255.255.255.0
+ipv6 address 2001:db8:beca:8::1/64
+ipv6 address fe80::3 link-local
+exit
+
+interface e0/0.30
+encapsulation dot1q 30
+description VLAN ADMINISTRACION
+ip address 192.168.9.1 255.255.255.0
+ipv6 address 2001:db8:beca:9::1/64
+ipv6 address fe80::3 link-local
+exit
+
+interface e0/0.99
+encapsulation dot1q 99 native
+description VLAN NATIVA
+exit
+
+interface s1/0
+description CONECTADO AL ISP
+ip address 209.165.200.241 255.255.255.252
+no shutdown
+exit
+
+
+ip dhcp excluded-address 192.168.7.1
+ip dhcp pool INGENIERIA
+network 192.168.7.0 255.255.255.0
+default-router 192.168.7.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+ip dhcp excluded-address 192.168.8.1
+ip dhcp pool VENTAS
+network 192.168.8.0 255.255.255.0
+default-router 192.168.8.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+ip dhcp excluded-address 192.168.9.1
+ip dhcp pool ADMINISTRACION
+network 192.168.9.0 255.255.255.0
+default-router 192.168.9.1
+dns-server 8.8.8.8 8.8.4.4
+domain-name onel.local
+lease 7
+exit
+
+
+---------------------------------------------
+
+ISP
+
+enable
+conf t 
+hostname ISP
+
+interface s1/0
+description CONECTADO A SEDE1
+ip address 209.165.200.226 255.255.255.248
+no shutdown
+exit
+
+interface s1/1
+description CONECTADO A SEDE2
+ip address 209.165.200.234 255.255.255.248
+no shutdown
+exit
+
+interface s1/2
+description CONECTADO A SEDE3
+ip address 209.165.200.242 255.255.255.252
+no shutdown
+exit
+
+interface e0/0
+ip address dhcp
+no shutdown
+exit
+
+
+-------*******************
+
+CONFIGURACION DE TUNNEL VPN
+TUNNEL VPN
+
+SPM
+
+interface tunnel 0 
+ip address 10.0.0.1 255.255.0.0
+description HUB
+tunnel source e0/0
+tunnel mode gre multipoint
+ip nhrp network-id 1
+ip nhrp map multicast dynamic
+exit
+
+
+do show dmvpn
+
+router ospf 4
+router-id 0.0.0.0
+exit
+
+interface e0/1.10
+ip ospf 4 area 0
+
+interface e0/1.20
+ip ospf 4 area 0
+
+interface e0/1.30
+ip ospf 4 area 0
+
+interface e0/1.100
+ip ospf 4 area 0
+
+interface tunnel 0
+ip ospf 4 area 0
+ip ospf network broadcast 
+ip ospf priority 255
+exit
+
+----------------------
+CONFIGURACION IPSEC FASE 1
+
+crypto isakmp policy 1
+authentication pre-share 
+encryption aes 
+hash sha512
+group 14
+lifetime 86400
+EXIT
+------------------------
+CONFIGURACION IPSEC FASE 2 (DEFINIR LAS LLAVES)
+
+crypto isakmp key cisco123 address 209.165.200.232 255.255.255.252
+crypto isakmp key cisco123 address 209.165.200.236 255.255.255.252
+crypto isakmp key cisco123 address 209.165.200.228 255.255.255.252
+
+crypto IPsec transform-set TS-VPN esp-aes esp-sha512-hmac
+exit
+
+crypto IPsec profile PF-VPN 
+set transform-set TS-VPN
+exit
+interface tunnel 0
+tunnel protection IPsec profile PF-VPN
+
+*******************
+
+SD-SPOKE 1
+
+interface tunnel 1
+ip address 10.0.0.2 255.255.0.0
+description SD-SPOKE 1
+tunnel source e0/0
+tunnel mode gre multipoint
+ip nhrp network-id 1
+ip nhrp map multicast 209.165.200.225
+ip nhrp map 10.0.0.1 209.165.200.225
+ip nhrp nhs 10.0.0.1
+exit
+
+router ospf 4
+router-id 1.1.1.1
+exit
+
+interface e0/1.10
+ip ospf 4 area 0
+
+interface e0/1.20
+ip ospf 4 area 0
+
+interface e0/1.30
+ip ospf 4 area 0
+
+interface e0/1.101
+ip ospf 4 area 0
+
+interface tunnel 1
+ip ospf 4 area 0
+ip ospf network broadcast 
+ip ospf priority 0
+exit
+
+crypto isakmp policy 1
+authentication pre-share 
+encryption aes 
+hash sha512
+group 14
+lifetime 86400
+EXIT
+
+crypto isakmp key cisco123 address 209.165.200.225
+
+crypto IPsec transform-set TS-VPN esp-aes esp-sha512-hmac
+exit
+
+crypto IPsec profile PF-VPN 
+set transform-set TS-VPN
+exit
+interface tunnel 1
+tunnel protection IPsec profile PF-VPN
+
+******************************
+
+BARAHONA-SPOKE 2
+
+interface tunnel 2
+ip address 10.0.0.3 255.255.0.0
+description BARAHONA-SPOKE 2
+tunnel source e0/0
+tunnel mode gre multipoint
+ip nhrp network-id 1
+ip nhrp map multicast 209.165.200.225
+ip nhrp map 10.0.0.1 209.165.200.225
+ip nhrp nhs 10.0.0.1
+exit
+
+router ospf 4
+router-id 2.2.2.2
+exit
+
+interface e0/1.10
+ip ospf 4 area 0
+
+interface e0/1.20
+ip ospf 4 area 0
+
+interface e0/1.30
+ip ospf 4 area 0
+
+interface e0/1.101
+ip ospf 4 area 0
+
+interface tunnel 2
+ip ospf 4 area 0
+ip ospf network broadcast 
+ip ospf priority 0
+exit
+
+crypto isakmp policy 1
+authentication pre-share 
+encryption aes 
+hash sha512
+group 14
+lifetime 86400
+EXIT
+
+crypto isakmp key cisco123 address 209.165.200.225
+
+crypto IPsec transform-set TS-VPN esp-aes esp-sha512-hmac
+exit
+
+crypto IPsec profile PF-VPN 
+set transform-set TS-VPN
+exit
+interface tunnel 2
+tunnel protection IPsec profile PF-VPN
+do wr
+****************************************
+
+DN-SPOKE 3
+
+interface tunnel 3
+ip address 10.0.0.4 255.255.0.0
+description DN-SPOKE 3
+tunnel source e0/0
+tunnel mode gre multipoint
+ip nhrp network-id 1
+ip nhrp map multicast 209.165.200.225
+ip nhrp map 10.0.0.1 209.165.200.225
+ip nhrp nhs 10.0.0.1
+exit
+
+router ospf 4
+router-id 3.3.3.3
+exit
+
+interface e0/1.10
+ip ospf 4 area 0
+
+interface e0/1.20
+ip ospf 4 area 0
+
+interface e0/1.30
+ip ospf 4 area 0
+
+interface e0/1.100
+ip ospf 4 area 0
+
+interface tunnel 3
+ip ospf 4 area 0
+ip ospf network broadcast 
+ip ospf priority 0
+exit
+
+crypto isakmp policy 1
+authentication pre-share 
+encryption aes 
+hash sha512
+group 14
+lifetime 86400
+EXIT
+
+crypto isakmp key cisco123 address 209.165.200.225
+
+crypto IPsec transform-set TS-VPN esp-aes esp-sha512-hmac
+exit
+
+crypto IPsec profile PF-VPN 
+set transform-set TS-VPN
+exit
+interface tunnel 3
+tunnel protection IPsec profile PF-VPN
+do wr
+
+do wr
+************************************************************************
+
+CONFIGURACION DE DHCP
+******************************************************************
+
+ROUTER SEDE-1
+SPM
+
+ip dhcp	excluded-address 10.1.0.1 10.1.0.9
+ip dhcp excluded-address 10.2.0.1 10.2.0.9
+ip dhcp excluded-address 10.3.0.1 10.3.0.9
+ip dhcp excluded-address 10.4.0.1 10.4.0.9
+
+ip dhcp pool INGENIERIA
+network 10.1.0.0 255.255.0.0
+default-router 10.1.0.1
+
+
+
+
+
+
+
+
+
+1.0.0.0/26
+
+
